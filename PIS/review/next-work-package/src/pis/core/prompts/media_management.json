@@ -1,0 +1,9 @@
+{
+  "name": "media_management",
+  "service": "media_management",
+  "event_type": "media",
+  "context": "用戶的各類媒體平台連動操作：Spotify、PLEX、FB、IG、YouTube、Bilibili、TikTok、抖音。",
+  "required_data": ["user_preferences", "recent_activity", "content_recommendations", "social_activity"],
+  "thinking_direction": "1. 分析用戶偏好 2. 推薦內容 3. 評估互動建議 4. 決定執行方式",
+  "ai_permission": "requires_user_confirmation"
+}

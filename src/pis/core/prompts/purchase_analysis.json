@@ -1,0 +1,9 @@
+{
+  "name": "purchase_analysis",
+  "service": "spending_tracker",
+  "event_type": "purchase",
+  "context": "檢測到消費行為",
+  "required_data": ["recent_events", "capsule_preferences", "spending_history"],
+  "thinking_direction": "1. 識別消費類別 2. 比對用戶偏好 3. 記錄消費模式",
+  "ai_permission": "autonomous"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "pis-doll-desktop",
+  "version": "1.0.0",
+  "description": "PIS 桌面玩偶聊天界面 — §7.4",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/test_doll.js && node test/test_doll_runtime.js && node test/test_app_states.js && node test/test_decision_options.js"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^26.18.0"
+  },
+  "npm": {
+    "config": {
+      "allow-scripts": "true"
+    }
+  },
+  "allowScripts": {
+    "electron": true,
+    "electron-store": false
+  },
+  "build": {
+    "appId": "com.pis.doll",
+    "productName": "PIS 桌面玩偶",
+    "directories": {
+      "output": "D:\\PIS\\electron\\build-output"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "asar": false,
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "renderer/**/*",
+      "node_modules/**/*",
+      "!renderer/assets/tray-icon.png"
+    ],
+    "extraFiles": [
+      {
+        "from": "renderer/assets/tray-icon.png",
+        "to": "renderer/assets/tray-icon.png"
+      }
+    ]
+  }
+}

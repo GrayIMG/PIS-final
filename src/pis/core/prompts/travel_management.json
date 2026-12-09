@@ -1,0 +1,9 @@
+{
+  "name": "travel_management",
+  "service": "travel_management",
+  "event_type": "travel",
+  "context": "各種出行規劃與操作下單：網約車、計程車、火車、高鐵、飛機、住宿、氣溫與氣象提醒。",
+  "required_data": ["travel_type", "departure_time", "destination", "budget", "passenger_info"],
+  "thinking_direction": "1. 解析出行需求（交通/住宿/氣象）2. 選項比較（時間/價格/舒適度）3. 行程規劃路線 4. 確認預訂細節 5. 執行預訂",
+  "ai_permission": "requires_user_confirmation"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "email_management",
+  "service": "email_management",
+  "event_type": "email",
+  "context": "用戶的信件整理分類與操作：Gmail、Outlook 等常見郵件服務。支援新郵件通知、分類整理、回覆建議。",
+  "required_data": ["email_list", "unread_count", "sender_info", "email_content"],
+  "thinking_direction": "1. 分類信件（緊急/重要/一般）2. 生成摘要 3. 評估回覆必要性 4. 建議回覆內容",
+  "ai_permission": "requires_user_confirmation"
+}

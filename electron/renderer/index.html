@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ws://localhost:8765 ws://127.0.0.1:8765 http://localhost:8765 http://127.0.0.1:8765; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; media-src 'self' data: blob:;">
+  <title>PIS 桌面玩偶</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 人物與 PIS 泡泡是同一個移動群組；輸入框位於另一個桌面浮窗。 -->
+  <div id="doll-container" class="doll-container" draggable="true">
+    <button id="role-switch-btn" class="role-switch-btn" title="切換角色">↻</button>
+    <canvas id="doll-canvas" class="doll-canvas" width="280" height="380"></canvas>
+    <div id="status-indicator" class="status-indicator"></div>
+    <div id="chat-bubble" class="chat-bubble hidden">
+      <div id="bubble-message-log" class="bubble-message-log"></div>
+      <div id="bubble-content" class="bubble-content"></div>
+      <div id="bubble-options" class="bubble-options" role="group" aria-label="回應選項"></div>
+      <div id="bubble-tts-indicator" class="tts-indicator hidden">🔊</div>
+    </div>
+  </div>
+
+  <div id="role-panel" class="role-panel hidden">
+    <div class="role-panel-inner">
+      <h3>選擇管家</h3>
+      <button class="role-option" data-role="butler-male">
+        <span class="role-icon">🎩</span>
+        <span class="role-name">男管家</span>
+      </button>
+      <button class="role-option" data-role="butler-female">
+        <span class="role-icon">👒</span>
+        <span class="role-name">女管家</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="components/doll-canvas.js"></script>
+  <script src="components/doll.js"></script>
+  <script src="components/bubble.js"></script>
+  <script src="components/input-box.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

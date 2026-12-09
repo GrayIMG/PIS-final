@@ -1,0 +1,47 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyd
+*.so
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Electron / Node.js
+node_modules/
+electron/node_modules/
+electron/dist/
+electron/build-output/
+
+# Old product copy
+PIS/product/
+PIS/tools/
+PIS/verification/
+
+# Windows reserved filenames
+nul
+
+# Data
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# Docs
+*.docx
+
+# Root package files
+package.json
+package-lock.json
+uv.lock
+shape_app.js
+shape_regions.json
+test-render.html
+test-render-v2.html
+
+# Electron build output
+electron/build-output/
+electron/dist/
+dist/pis-doll-desktop/
+pis-doll-desktop.zip

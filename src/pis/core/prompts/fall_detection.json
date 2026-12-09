@@ -1,0 +1,9 @@
+{
+  "name": "fall_detection",
+  "service": "emergency_response",
+  "event_type": "fall",
+  "context": "檢測到跌倒事件",
+  "required_data": ["recent_events", "location", "emergency_contacts", "health_records"],
+  "thinking_direction": "1. 確認跌倒嚴重程度 2. 評估用戶意識狀態 3. 判斷是否需要立即聯繫急救",
+  "ai_permission": "autonomous"
+}

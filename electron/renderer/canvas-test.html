@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Canvas 渲染測試</title>
+<style>
+  body { background: #1e1e1e; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+  canvas { border: 1px solid #333; }
+  h3 { color: white; position: absolute; top: 10px; }
+</style>
+</head>
+<body>
+<h3>Canvas 渲染測試</h3>
+<canvas id="testCanvas" width="280" height="380"></canvas>
+<script>
+const canvas = document.getElementById('testCanvas');
+const ctx = canvas.getContext('2d');
+
+// Draw a simple character (simplified butler)
+// Background glow
+const grad = ctx.createRadialGradient(140, 152, 0, 140, 152, 140);
+grad.addColorStop(0, 'rgba(74,144,217,0.08)');
+grad.addColorStop(1, 'rgba(74,144,217,0)');
+ctx.fillStyle = grad;
+ctx.fillRect(0, 0, 280, 380);
+
+// Body/Suit (dark blue)
+ctx.fillStyle = '#2C3E50';
+ctx.beginPath();
+ctx.ellipse(140, 266, 63, 91, 0, 0, Math.PI * 2);
+ctx.fill();
+
+// White shirt V
+ctx.fillStyle = '#ECF0F1';
+ctx.beginPath();
+ctx.moveTo(119, 196);
+ctx.lineTo(140, 233);
+ctx.lineTo(161, 196);
+ctx.fill();
+
+// Red bow tie
+ctx.fillStyle = '#E74C3C';
+ctx.beginPath();
+ctx.moveTo(133, 207);
+ctx.lineTo(147, 207);
+ctx.lineTo(140, 214);
+ctx.fill();
+
+// Head (skin color)
+ctx.fillStyle = '#FDDCB5';
+ctx.beginPath();
+ctx.ellipse(140, 161, 59, 67, 0, 0, Math.PI * 2);
+ctx.fill();
+
+// Hair
+ctx.fillStyle = '#2C3E50';
+ctx.beginPath();
+ctx.ellipse(140, 126, 62, 42, 0, 0, Math.PI * 2);
+ctx.fill();
+
+// Hat
+ctx.fillStyle = '#1A252F';
+ctx.beginPath();
+ctx.ellipse(140, 90, 68, 11, 0, 0, Math.PI * 2);
+ctx.fill();
+ctx.fillRect(84, 42, 112, 55);
+ctx.fillRect(84, 81, 112, 11);
+ctx.fillStyle = '#4A90D9';
+ctx.fillRect(84, 78, 112, 4);
+
+// Eyes
+ctx.fillStyle = 'white';
+ctx.beginPath();
+ctx.ellipse(120, 147, 10, 10, 0, 0, Math.PI * 2);
+ctx.fill();
+ctx.beginPath();
+ctx.ellipse(160, 147, 10, 10, 0, 0, Math.PI * 2);
+ctx.fill();
+
+ctx.fillStyle = '#2C3E50';
+ctx.beginPath();
+ctx.arc(120, 147, 6, 0, Math.PI * 2);
+ctx.fill();
+ctx.beginPath();
+ctx.arc(160, 147, 6, 0, Math.PI * 2);
+ctx.fill();
+
+// Eye highlights
+ctx.fillStyle = 'white';
+ctx.beginPath();
+ctx.arc(122, 145, 2, 0, Math.PI * 2);
+ctx.fill();
+ctx.beginPath();
+ctx.arc(162, 145, 2, 0, Math.PI * 2);
+ctx.fill();
+
+// Mustache
+ctx.strokeStyle = '#2C3E50';
+ctx.lineWidth = 3;
+ctx.beginPath();
+ctx.arc(140, 158, 20, 0.3, Math.PI - 0.3);
+ctx.stroke();
+
+// Blush
+ctx.fillStyle = '#FFB6C1';
+ctx.globalAlpha = 0.3;
+ctx.beginPath();
+ctx.ellipse(110, 166, 12, 6, 0, 0, Math.PI * 2);
+ctx.fill();
+ctx.beginPath();
+ctx.ellipse(170, 166, 12, 6, 0, 0, Math.PI * 2);
+ctx.fill();
+ctx.globalAlpha = 1;
+
+// Status text
+ctx.fillStyle = '#4CAF50';
+ctx.beginPath();
+ctx.arc(140, 372, 6, 0, Math.PI * 2);
+ctx.fill();
+
+console.log('Canvas rendering test: SVG should be replaced with canvas');
+</script>
+</body>
+</html>

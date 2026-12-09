@@ -1,0 +1,9 @@
+{
+  "name": "collision_response",
+  "service": "collision_response",
+  "event_type": "collision",
+  "context": "【手機端功能】撞擊/跌倒/車禍事件處理。需要手機陀螺儀、撞擊感測器、跌倒檢測。電腦版僅保留模組結構，無法實作感測器數據。",
+  "required_data": ["impact_strength", "user_consciousness", "emergency_contacts", "location"],
+  "thinking_direction": "1. 判斷撞擊強度（依據感測器數據）2. 確認用戶意識狀態 3. 評估是否需要立即聯繫緊急聯絡人 4. 決定通知方式",
+  "ai_permission": "requires_user_confirmation"
+}

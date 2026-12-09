@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;">
+  <title>PIS 輸入框</title>
+  <link rel="stylesheet" href="input.css">
+</head>
+<body data-role="butler-male">
+  <main id="input-box" class="input-box" aria-label="PIS 獨立輸入浮窗">
+    <header class="input-box-header">
+      <span class="input-box-label">💬 PIS 對話</span>
+      <div class="input-box-controls">
+        <button id="input-minimize" class="input-control-btn" type="button" title="最小化">─</button>
+        <button id="input-close" class="input-control-btn" type="button" title="關閉">✕</button>
+      </div>
+    </header>
+    <section class="input-box-body">
+      <div class="voice-wake-indicator" id="voice-wake-indicator">
+        <span class="mic-icon">🎤</span>
+        <span class="mic-text">本機語音啟動中</span>
+      </div>
+      <textarea id="chat-input" class="chat-textarea" placeholder="輸入訊息給 PIS..." rows="2" aria-label="輸入給 PIS 的訊息"></textarea>
+      <footer class="input-box-footer">
+        <button id="send-btn" class="send-btn" type="button">發送</button>
+        <button id="voice-btn" class="voice-btn" type="button" title="語音輸入">🎙️</button>
+      </footer>
+    </section>
+    <div id="input-resize-handle" class="resize-handle" title="拖曳縮放輸入框"></div>
+  </main>
+  <script src="input-window.js"></script>
+</body>
+</html>

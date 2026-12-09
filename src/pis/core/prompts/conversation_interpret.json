@@ -1,0 +1,9 @@
+{
+  "name": "conversation_interpret",
+  "service": "conversation_analyzer",
+  "event_type": "conversation",
+  "context": "對話內容分析",
+  "required_data": ["recent_events", "capsule_memory", "social_relationships"],
+  "thinking_direction": "1. 提取意圖與情感 2. 關聯既有膠囊 3. 評估社交關係變化",
+  "ai_permission": "requires_user_confirmation"
+}
