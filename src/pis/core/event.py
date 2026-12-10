@@ -151,8 +151,11 @@ class EventStore:
 
         try:
             with self._lock:
+                # 必須用一般 INSERT：OR IGNORE 會吞掉唯一鍵衝突（不拋 IntegrityError），
+                # 使去重分支永遠不觸發、重複事件一律回傳 True。
+                # 重複插入（id 或 dedup_key 衝突）由下方 except IntegrityError 捕捉，回傳 False。
                 self.conn.execute("""
-                    INSERT OR IGNORE INTO events
+                    INSERT INTO events
                     (id, timestamp, received_at, source, content, auth_scope, dedup_key, event_type, related_ids)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, (
