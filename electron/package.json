@@ -1,0 +1,88 @@
+{
+  "name": "pis-doll-desktop",
+  "version": "1.0.0",
+  "description": "PIS 桌面玩偶聊天界面 — §7.4",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "prepare:electron": ".\\node_modules\\node\\bin\\node.exe node_modules\\electron\\install.js",
+    "prepare:runtime": "..\\.venv\\Scripts\\python.exe ..\\scripts\\prepare_runtime.py",
+    "build:win": "npm run prepare:electron && npm run prepare:runtime && .\\node_modules\\node\\bin\\node.exe scripts\\build-win.js",
+    "test": "node test/test_doll.js && node test/test_doll_runtime.js && node test/test_app_states.js && node test/test_decision_options.js && node test/test_onboarding.js && node test/test_backend_manager.js && node test/test_voice_manager.js"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "electron": "42.11.16",
+    "electron-builder": "^26.18.0",
+    "node": "24.11.1"
+  },
+  "npm": {
+    "config": {
+      "allow-scripts": "true"
+    }
+  },
+  "allowScripts": {
+    "electron": true,
+    "electron-store": false
+  },
+  "overrides": {
+    "app-builder-lib": {
+      "tar": "8.1.5"
+    },
+    "node-gyp": {
+      "tar": "8.1.5"
+    }
+  },
+  "build": {
+    "appId": "com.pis.doll",
+    "productName": "PIS 桌面玩偶",
+    "directories": {
+      "output": "../build-output"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "electronDist": "node_modules/electron/dist",
+    "electronVersion": "42.11.16",
+    "asar": false,
+    "files": [
+      "main.js",
+      "preload.js",
+      "input-preload.js",
+      "input-window-manager.js",
+      "backend-manager.js",
+      "voice-manager.js",
+      "voice-service.ps1",
+      "voice-speak.ps1",
+      "package.json",
+      "renderer/**/*",
+      "node_modules/**/*",
+      "!renderer/assets/characters/hd/**/*",
+      "!renderer/assets/characters/trans-*.png"
+    ],
+    "extraResources": [
+      {
+        "from": "../runtime/backend",
+        "to": "backend"
+      },
+      {
+        "from": "../runtime/python",
+        "to": "python"
+      },
+      {
+        "from": "../runtime/runtime-manifest.json",
+        "to": "runtime-manifest.json"
+      }
+    ]
+  }
+}

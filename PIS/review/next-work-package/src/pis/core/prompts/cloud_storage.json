@@ -1,9 +1,0 @@
-{
-  "name": "cloud_storage",
-  "service": "cloud_storage",
-  "event_type": "cloud_storage",
-  "context": "用戶的儲存空間管理與操作：Google 雲端硬碟、Dropbox、私人 NAS 雲端。觸發情境：空間不足提醒、檔案整理建議、備份建議。AI 可自主執行空間統計分析，刪除或移動檔案需用戶確認。",
-  "required_data": ["storage_usage", "file_list", "category_stats", "backup_status"],
-  "thinking_direction": "1. 分析儲存空間使用狀況 2. 識別冗餘或重複檔案 3. 提供檔案整理建議 4. 制定備份策略",
-  "ai_permission": "requires_user_confirmation"
-}
