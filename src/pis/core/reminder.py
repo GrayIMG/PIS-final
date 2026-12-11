@@ -224,8 +224,11 @@ class ReminderStore:
         stale_before = _iso_utc(_as_utc(now) - _CLAIM_TIMEOUT)
         with self._lock:
             try:
-                # 使用 BEGIN（非 IMMEDIATE）以避免與 EventStore 的 INSERT 產生鎖衝突
-                self.conn.execute("BEGIN")
+                # BEGIN IMMEDIATE：交易開始即取得寫入鎖，後來者由 busy handler 正常等待。
+                # 不可改回 deferred BEGIN：「先讀後寫」的鎖升級在 WAL 模式下被 SQLite 視為
+                # 死鎖升級，會立即回傳 BUSY 且不啟動 busy handler（busy_timeout 無效），
+                # 兩個服務併發認領時必有一方直接失敗（database is locked）。
+                self.conn.execute("BEGIN IMMEDIATE")
                 rows = self.conn.execute(
                     f"""
                     SELECT {self._COLUMNS} FROM reminders
