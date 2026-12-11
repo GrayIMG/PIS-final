@@ -15,33 +15,17 @@ electron/node_modules/
 electron/dist/
 electron/build-output/
 
-# Old product copy
-PIS/product/
-PIS/tools/
-PIS/verification/
+# 執行期資料（不進版控）
+data/
 
-# Windows reserved filenames
+# 隔離區（清理中，不進版控）
+不再需要/
+
+# Windows 系統殘留
 nul
+Thumbs.db
+Desktop.ini
 
-# Data
-data/*.db
-data/*.db-shm
-data/*.db-wal
-
-# Docs
-*.docx
-
-# Root package files
-package.json
-package-lock.json
-uv.lock
-shape_app.js
-shape_regions.json
-test-render.html
-test-render-v2.html
-
-# Electron build output
-electron/build-output/
-electron/dist/
+# 打包產物
 dist/pis-doll-desktop/
 pis-doll-desktop.zip

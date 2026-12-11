@@ -1,9 +1,0 @@
-{
-  "name": "schedule_coordination",
-  "service": "schedule_manager",
-  "event_type": "schedule",
-  "context": "行程協調與提醒",
-  "required_data": ["recent_events", "calendar_events", "location"],
-  "thinking_direction": "1. 檢查行程衝突 2. 評估地點合理性 3. 決定提醒時機",
-  "ai_permission": "autonomous"
-}

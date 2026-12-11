@@ -1,9 +1,0 @@
-{
-  "name": "account_management",
-  "service": "account_management",
-  "event_type": "finance",
-  "context": "各類帳務彙總計算：本月收支總覽、本月投資總覽、支出類目統計、收益類目統計、用戶財富統計。",
-  "required_data": ["income_records", "expense_records", "investment_portfolio", "budget_limits"],
-  "thinking_direction": "1. 聚合收支與投資數據 2. 分析趨勢與異常 3. 檢測異常大额支出 4. 生成統計報告與建議",
-  "ai_permission": "autonomous"
-}

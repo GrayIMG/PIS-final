@@ -1,9 +1,0 @@
-{
-  "name": "delivery_order",
-  "service": "delivery_order",
-  "event_type": "delivery",
-  "context": "各類平台操作下單：飲料店（15%、蜜雪冰城等）、餐廳（外帶/外送）、超市（7-11、全家等）、電商平台（蝦皮、PCHome 等）。",
-  "required_data": ["user_preference", "restaurant_info", "order_items", "delivery_address", "payment_info"],
-  "thinking_direction": "1. 分析用戶偏好（飲料/餐廳/超市/電商）2. 選擇合適平台 3. 篩選商品與選項 4. 確認訂單內容與價格 5. 執行下單",
-  "ai_permission": "requires_user_confirmation"
-}

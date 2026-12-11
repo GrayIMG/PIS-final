@@ -1,9 +1,0 @@
-{
-  "name": "generic_emergency",
-  "service": "emergency_response",
-  "event_type": "emergency",
-  "context": "偵測到緊急狀況（非撞擊/跌倒特定類型）",
-  "required_data": ["recent_events", "location"],
-  "thinking_direction": "1. 判斷緊急程度 2. 評估可用資源 3. 決定處理方式",
-  "ai_permission": "requires_user_confirmation"
-}
